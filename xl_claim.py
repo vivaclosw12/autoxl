@@ -196,10 +196,11 @@ async def start_claim(name, email, wa):
                 wa,
             )
 
-       if not all([name_ok, email_ok, wa_ok]):
-    raise RuntimeError(
-        f"DEBUG-V3 | Nama={name_ok} | Email={email_ok} | WhatsApp={wa_ok}"
-    )
+        if not all([name_ok, email_ok, wa_ok]):
+            raise RuntimeError(
+                "Field form XL tidak ditemukan lengkap. "
+                f"Nama={name_ok}, Email={email_ok}, WhatsApp={wa_ok}"
+            )
 
         if not await click_continue(page):
             raise RuntimeError("Tombol Lanjut tidak ditemukan.")
